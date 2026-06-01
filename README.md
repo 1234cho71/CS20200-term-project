@@ -107,10 +107,11 @@ The tile to the **right** of the blank slides left into it; the blank moves righ
 
 ## Notes on the requirement document
 
-- In the proposal PDF, the section describing the example play-through was mistakenly given the heading Requirements: a second time. That section is the Example Interaction, not a set of requirements. This is only a typo in the heading and the wording and the actual nine requirements are unchanged. This note is provided purely for the reviewer's reference.
-
-No functional requirements were added, removed, or modified.
-
+In the proposal PDF, the section describing the example play-through was mistakenly
+given the heading `Requirements:` a second time. That section is the *Example
+Interaction*, not a set of requirements. This is only a **typo** in the heading; the
+wording and the actual nine requirements are unchanged. This note is provided
+purely for the reviewer's reference.
 ## Use of Large Language Models
 
 - **Used LLM:** claude Opus 4.8
