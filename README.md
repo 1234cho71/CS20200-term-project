@@ -32,24 +32,77 @@ dotnet run
 The first run will restore packages and compile, which may take a few seconds.
 
 ## How to play
+### Board Layout
 
-- The board is shown at the start and after every move. The blank space is shown
-  as an underscore (`_`). The current move count is shown above the board.
-- Enter one of four directions to slide the **adjacent tile into the blank space**:
-  - `w` — the tile **below** the blank **slides up** into the blank
-  - `s` — the tile **above** the blank **slides down** into the blank
-  - `a` — the tile to the **right** of the blank **slides left** into the blank
-  - `d` — the tile to the **left** of the blank **slides right** into the blank
-- If a move would push a tile outside the board, the board does not change and
+Tiles are shown as their numbers and the blank space is shown as an underscore
+(`_`). The move count is printed above the board:
+
+```
+Moves: 0
+7 6 4
+5 1 _
+3 2 8
+```
+The starting board is always randomly shuffled and is guaranteed to be solvable
+(it is produced by applying random legal moves to the solved board).
+
+### Goal
+
+Tiles 1–8 in order with the blank in the bottom-right corner:
+
+```
+1 2 3
+4 5 6
+7 8 _
+```
+
+When the board matches the goal, the game prints
+`Congratulations! You solved the puzzle in N moves.` and exits.
+
+### Controls
+
+Each key slides the tile **adjacent to the blank** into the blank space. The key
+names the direction that the adjacent **tile** travels (not the blank):
+
+| Key | The tile that moves              | Slides  |
+|-----|----------------------------------|---------|
+| `w` | the tile **below** the blank     | up      |
+| `s` | the tile **above** the blank     | down    |
+| `a` | the tile **right** of the blank  | left    |
+| `d` | the tile **left** of the blank   | right   |
+| `q` | —                                | quit    |
+
+Enter `q` at any time to quit. The game prints `Game over. You made N moves.`
+
+> The key describes how the tile moves, not the blank. After a move, the blank ends up in the spot the tile came from.
+
+### Example: pressing `w`
+
+The tile **below** the blank slides up into it; the blank moves down.
+
+```
+   before              after
+   7 6 4               7 6 4
+   5 1 _     --w-->    5 1 8
+   3 2 8               3 2 _
+```
+
+### Example: pressing `a`
+
+The tile to the **right** of the blank slides left into it; the blank moves right.
+
+```
+   before              after
+   7 6 4               7 6 4
+   _ 5 1     --a-->    5 _ 1
+   3 2 8               3 2 8
+```
+
+### Invalid moves and input
+- If a move would push a tile outside the board, neither the board nor move count changes and
   the game prints `Invalid move. Try again.`
 - Any input other than `w`, `a`, `s`, `d`, or `q` prints
   `Invalid input. Please enter w, a, s, d, or q.` and waits for another input.
-- Enter `q` at any time to quit. The game prints `Game over. You made N moves.`
-- When the board reaches the goal state (1–8 in order, blank in the bottom-right),
-  the game prints `Congratulations! You solved the puzzle in N moves.` and exits.
-
-The starting board is always randomly shuffled and is guaranteed to be solvable
-(it is produced by applying random legal moves to the solved board).
 
 
 ## Notes on the requirement document
